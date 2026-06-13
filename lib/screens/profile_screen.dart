@@ -1,63 +1,50 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF0F4FF),
-      body: CustomScrollView(
-        slivers: [
-          // AppBar expandible con foto de perfil
-          SliverAppBar(
-            expandedHeight: 240,
-            floating: false,
-            pinned: true,
-            backgroundColor: const Color(0xFF1A237E),
-            foregroundColor: Colors.white,
-            title: const Text(
-              'MI PERFIL',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                letterSpacing: 2,
-                fontSize: 15,
-              ),
-            ),
-            centerTitle: true,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFF1A237E), Color(0xFF4A90D9)],
-                  ),
+    return CupertinoPageScaffold(
+      backgroundColor: const Color(0xFFF2F2F7),
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            // Header con foto de perfil
+            Container(
+              width: double.infinity,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF1A237E), Color(0xFF4A90D9)],
                 ),
-                child: SafeArea(
+              ),
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 32),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const SizedBox(height: 40),
                       // Avatar
                       Container(
                         width: 90,
                         height: 90,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white,
-                          border: Border.all(color: Colors.white, width: 3),
+                          color: const Color(0xFFF2F2F7),
+                          border: Border.all(
+                              color: const Color(0xFFF2F2F7), width: 3),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.2),
+                              color: CupertinoColors.black.withOpacity(0.2),
                               blurRadius: 16,
                               offset: const Offset(0, 6),
                             ),
                           ],
                         ),
                         child: const Icon(
-                          Icons.account_circle_rounded,
-                          size: 60,
+                          CupertinoIcons.person_circle_fill,
+                          size: 90,
                           color: Color(0xFF1A237E),
                         ),
                       ),
@@ -65,51 +52,52 @@ class ProfileScreen extends StatelessWidget {
                       const Text(
                         'Juan Pérez García',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFFF2F2F7),
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const Text(
                         'Usuario registrado',
-                        style: TextStyle(color: Colors.white70, fontSize: 13),
+                        style: TextStyle(
+                          color: Color(0xFFFFFFFF),
+                          fontSize: 13,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ),
             ),
-          ),
 
-          // Contenido del perfil
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
+            // Contenido del perfil
+            Padding(
+              padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
                   const SizedBox(height: 8),
                   // Card de información personal
                   _buildInfoCard(
                     title: 'Información Personal',
-                    icon: Icons.person_rounded,
+                    icon: CupertinoIcons.person,
                     color: const Color(0xFF4A90D9),
                     children: [
                       _buildInfoRow(
-                        icon: Icons.badge_outlined,
+                        icon: CupertinoIcons.person_crop_rectangle,
                         label: 'Nombre',
                         value: 'Juan',
                         color: const Color(0xFF4A90D9),
                       ),
-                      const Divider(height: 1, color: Color(0xFFF0F4FF)),
+                      _buildDivider(),
                       _buildInfoRow(
-                        icon: Icons.person_outline,
+                        icon: CupertinoIcons.person_crop_rectangle,
                         label: 'Apellido',
                         value: 'Pérez García',
                         color: const Color(0xFF4A90D9),
                       ),
-                      const Divider(height: 1, color: Color(0xFFF0F4FF)),
+                      _buildDivider(),
                       _buildInfoRow(
-                        icon: Icons.cake_outlined,
+                        icon: CupertinoIcons.calendar,
                         label: 'Fecha de Nacimiento',
                         value: '15 de marzo de 1990',
                         color: const Color(0xFF4A90D9),
@@ -120,18 +108,18 @@ class ProfileScreen extends StatelessWidget {
                   // Card de contacto
                   _buildInfoCard(
                     title: 'Contacto',
-                    icon: Icons.contact_mail_rounded,
+                    icon: CupertinoIcons.mail,
                     color: const Color(0xFF00BCD4),
                     children: [
                       _buildInfoRow(
-                        icon: Icons.email_outlined,
+                        icon: CupertinoIcons.mail,
                         label: 'Email',
                         value: 'juan.perez@email.com',
                         color: const Color(0xFF00BCD4),
                       ),
-                      const Divider(height: 1, color: Color(0xFFF0F4FF)),
+                      _buildDivider(),
                       _buildInfoRow(
-                        icon: Icons.phone_outlined,
+                        icon: CupertinoIcons.phone,
                         label: 'Teléfono',
                         value: '+51 987 654 321',
                         color: const Color(0xFF00BCD4),
@@ -146,7 +134,7 @@ class ProfileScreen extends StatelessWidget {
                       gradient: const LinearGradient(
                         colors: [Color(0xFF7C4DFF), Color(0xFF4A90D9)],
                       ),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
                           color: const Color(0xFF7C4DFF).withOpacity(0.3),
@@ -168,27 +156,58 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 28),
                   // Botón editar (decorativo)
-                  OutlinedButton.icon(
+                  CupertinoButton(
                     onPressed: () {},
-                    icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: const Text('Editar Perfil'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF1A237E),
-                      side: const BorderSide(
-                          color: Color(0xFF1A237E), width: 1.5),
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 14, horizontal: 28),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
+                    color: const Color(0xFF4A90D9),
+                    borderRadius: BorderRadius.circular(12),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 12, horizontal: 32),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(CupertinoIcons.pencil, size: 18, color: Color(0xFFF2F2F7)),
+                        SizedBox(width: 8),
+                        Text(
+                          'Editar Perfil',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFFF2F2F7),
+                            fontSize: 15,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  // Botón volver
+                  CupertinoButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    color: CupertinoColors.systemGrey6,
+                    borderRadius: BorderRadius.circular(12),
+                    padding: const EdgeInsets.symmetric(
+                        vertical: 12, horizontal: 32),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(CupertinoIcons.chevron_left, size: 18, color: CupertinoColors.systemGrey),
+                        SizedBox(width: 8),
+                        Text(
+                          'Volver',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: CupertinoColors.systemGrey,
+                            fontSize: 15,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 24),
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -201,11 +220,11 @@ class ProfileScreen extends StatelessWidget {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        color: CupertinoColors.white,
+        borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.07),
+            color: CupertinoColors.black.withOpacity(0.07),
             blurRadius: 16,
             offset: const Offset(0, 4),
           ),
@@ -215,7 +234,7 @@ class ProfileScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Row(
               children: [
                 Icon(icon, color: color, size: 20),
@@ -232,7 +251,7 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
           ),
-          const Divider(height: 1, color: Color(0xFFF0F4FF)),
+          _buildDivider(),
           ...children,
         ],
       ),
@@ -246,7 +265,7 @@ class ProfileScreen extends StatelessWidget {
     required Color color,
   }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         children: [
           Icon(icon, color: color.withOpacity(0.7), size: 20),
@@ -257,7 +276,10 @@ class ProfileScreen extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                    color: Colors.grey, fontSize: 11, letterSpacing: 0.3),
+                  color: CupertinoColors.systemGrey,
+                  fontSize: 11,
+                  letterSpacing: 0.3,
+                ),
               ),
               const SizedBox(height: 2),
               Text(
@@ -275,13 +297,23 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildDivider() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Container(
+        height: 1,
+        color: const Color(0xFFE5E5EA),
+      ),
+    );
+  }
+
   Widget _buildStat(String value, String label) {
     return Column(
       children: [
         Text(
           value,
           style: const TextStyle(
-            color: Colors.white,
+            color: Color(0xFFF2F2F7),
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -290,7 +322,7 @@ class ProfileScreen extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            color: Colors.white70,
+            color: Color(0xFFFFFFFF),
             fontSize: 11,
           ),
         ),
@@ -299,6 +331,10 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildStatDivider() {
-    return Container(width: 1, height: 36, color: Colors.white30);
+    return Container(
+      width: 1,
+      height: 36,
+      color: CupertinoColors.white.withOpacity(0.3),
+    );
   }
 }

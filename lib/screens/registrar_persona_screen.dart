@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'menu_screen.dart';
 
 class RegistrarPersonaScreen extends StatefulWidget {
@@ -15,9 +15,6 @@ class _RegistrarPersonaScreenState extends State<RegistrarPersonaScreen> {
   final _telefonoController = TextEditingController();
   final _fechaNacController = TextEditingController();
 
-  String? _selectedGenero;
-  final List<String> _generos = ['Masculino', 'Femenino', 'Otro'];
-
   @override
   void dispose() {
     _nombreController.dispose();
@@ -29,23 +26,49 @@ class _RegistrarPersonaScreenState extends State<RegistrarPersonaScreen> {
   }
 
   Future<void> _selectDate() async {
-    final DateTime? picked = await showDatePicker(
+    final DateTime? picked = await showCupertinoModalPopup<DateTime>(
       context: context,
-      initialDate: DateTime(1990),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-      builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: Color(0xFF4A90D9),
-              onPrimary: Colors.white,
-            ),
+      builder: (BuildContext context) {
+        DateTime tempDate = DateTime(1990);
+        return Container(
+          height: 300,
+          color: CupertinoColors.systemBackground,
+          child: Column(
+            children: [
+              Container(
+                color: CupertinoColors.systemGrey6,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CupertinoButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancelar'),
+                    ),
+                    CupertinoButton(
+                      onPressed: () => Navigator.pop(context, tempDate),
+                      child: const Text('Aceptar'),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: CupertinoDatePicker(
+                  initialDateTime: DateTime(1990),
+                  minimumDate: DateTime(1900),
+                  maximumDate: DateTime.now(),
+                  mode: CupertinoDatePickerMode.date,
+                  onDateTimeChanged: (DateTime newDate) {
+                    tempDate = newDate;
+                  },
+                ),
+              ),
+            ],
           ),
-          child: child!,
         );
       },
     );
+
     if (picked != null) {
       setState(() {
         _fechaNacController.text =
@@ -55,189 +78,183 @@ class _RegistrarPersonaScreenState extends State<RegistrarPersonaScreen> {
   }
 
   void _guardar() {
-    // Navegar de vuelta al menú principal
     Navigator.of(context).pushAndRemoveUntil(
-      PageRouteBuilder(
-        pageBuilder: (_, animation, __) => const MenuScreen(),
-        transitionsBuilder: (_, animation, __, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
-        transitionDuration: const Duration(milliseconds: 400),
-      ),
+      CupertinoPageRoute(builder: (_) => const MenuScreen()),
       (route) => false,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF0F4FF),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF1A237E),
-        foregroundColor: Colors.white,
-        title: const Text(
-          'REGISTRAR PERSONA',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            letterSpacing: 2,
-            fontSize: 15,
-          ),
-        ),
-        centerTitle: true,
-        elevation: 0,
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            const SizedBox(height: 8),
-            // Ícono decorativo
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF4A90D9), Color(0xFF1A237E)],
+    return CupertinoPageScaffold(
+      backgroundColor: const Color(0xFFF2F2F7),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              const SizedBox(height: 8),
+              // Ícono decorativo
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF4A90D9), Color(0xFF1A237E)],
+                  ),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF4A90D9).withOpacity(0.35),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
                 ),
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFF4A90D9).withOpacity(0.35),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
+                child: const Icon(CupertinoIcons.person_add,
+                    color: Color(0xFFF2F2F7), size: 36),
               ),
-              child: const Icon(Icons.person_add_rounded,
-                  color: Colors.white, size: 36),
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Nueva Persona',
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1A237E),
+              const SizedBox(height: 16),
+              const Text(
+                'Nueva Persona',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF1A237E),
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
-            const Text(
-              'Complete todos los campos',
-              style: TextStyle(color: Colors.grey, fontSize: 13),
-            ),
-            const SizedBox(height: 28),
-            // Card del formulario
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.07),
-                    blurRadius: 20,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
+              const SizedBox(height: 4),
+              const Text(
+                'Complete todos los campos',
+                style: TextStyle(
+                  color: CupertinoColors.systemGrey,
+                  fontSize: 13,
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildSectionLabel('Información Personal'),
-                  const SizedBox(height: 14),
-                  // Campo 1: Nombre
-                  _buildTextField(
-                    controller: _nombreController,
-                    label: 'Nombre',
-                    hint: 'Ej. Juan',
-                    icon: Icons.badge_outlined,
-                  ),
-                  const SizedBox(height: 16),
-                  // Campo 2: Apellido
-                  _buildTextField(
-                    controller: _apellidoController,
-                    label: 'Apellido',
-                    hint: 'Ej. Pérez García',
-                    icon: Icons.person_outline,
-                  ),
-                  const SizedBox(height: 16),
-                  // Campo 3: Fecha de Nacimiento (DatePicker)
-                  GestureDetector(
-                    onTap: _selectDate,
-                    child: AbsorbPointer(
-                      child: _buildTextField(
-                        controller: _fechaNacController,
-                        label: 'Fecha de Nacimiento',
-                        hint: 'DD/MM/AAAA',
-                        icon: Icons.cake_outlined,
-                        suffix: const Icon(Icons.calendar_today_outlined,
-                            color: Color(0xFF4A90D9), size: 20),
+              const SizedBox(height: 28),
+              // Card del formulario
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: CupertinoColors.white,
+                  borderRadius: BorderRadius.circular(18),
+                  boxShadow: [
+                    BoxShadow(
+                      color: CupertinoColors.black.withOpacity(0.07),
+                      blurRadius: 20,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildSectionLabel('Información Personal'),
+                    const SizedBox(height: 14),
+                    // Campo 1: Nombre
+                    _buildTextField(
+                      controller: _nombreController,
+                      placeholder: 'Ej. Juan',
+                      icon: CupertinoIcons.person,
+                    ),
+                    const SizedBox(height: 16),
+                    // Campo 2: Apellido
+                    _buildTextField(
+                      controller: _apellidoController,
+                      placeholder: 'Ej. Pérez García',
+                      icon: CupertinoIcons.person,
+                    ),
+                    const SizedBox(height: 16),
+                    // Campo 3: Fecha de Nacimiento (DatePicker)
+                    GestureDetector(
+                      onTap: _selectDate,
+                      child: AbsorbPointer(
+                        child: CupertinoTextField(
+                          controller: _fechaNacController,
+                          placeholder: 'DD/MM/AAAA',
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 14),
+                          decoration: BoxDecoration(
+                            color: CupertinoColors.systemGrey6,
+                            border: Border.all(
+                              color:
+                                  CupertinoColors.systemGrey4.withOpacity(0.5),
+                              width: 1,
+                            ),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          prefix: Padding(
+                            padding: const EdgeInsets.only(left: 12),
+                            child: Icon(
+                              CupertinoIcons.calendar,
+                              color: const Color(0xFF4A90D9),
+                              size: 18,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  _buildSectionLabel('Contacto'),
-                  const SizedBox(height: 14),
-                  // Campo 4: Email
-                  _buildTextField(
-                    controller: _emailController,
-                    label: 'Correo Electrónico',
-                    hint: 'ejemplo@correo.com',
-                    icon: Icons.email_outlined,
-                    keyboardType: TextInputType.emailAddress,
-                  ),
-                  const SizedBox(height: 16),
-                  // Campo 5: Teléfono
-                  _buildTextField(
-                    controller: _telefonoController,
-                    label: 'Teléfono',
-                    hint: '+51 999 999 999',
-                    icon: Icons.phone_outlined,
-                    keyboardType: TextInputType.phone,
-                  ),
-                  const SizedBox(height: 32),
-                  // Botón Guardar
-                  ElevatedButton.icon(
-                    onPressed: _guardar,
-                    icon: const Icon(Icons.save_rounded),
-                    label: const Text(
-                      'GUARDAR',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 2,
-                      ),
+                    const SizedBox(height: 24),
+                    _buildSectionLabel('Contacto'),
+                    const SizedBox(height: 14),
+                    // Campo 4: Email
+                    _buildTextField(
+                      controller: _emailController,
+                      placeholder: 'ejemplo@correo.com',
+                      icon: CupertinoIcons.mail,
                     ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF4A90D9),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      elevation: 4,
-                      shadowColor: const Color(0xFF4A90D9).withOpacity(0.4),
+                    const SizedBox(height: 16),
+                    // Campo 5: Teléfono
+                    _buildTextField(
+                      controller: _telefonoController,
+                      placeholder: '+51 999 999 999',
+                      icon: CupertinoIcons.phone,
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  // Botón Cancelar
-                  OutlinedButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.grey[600],
-                      side: BorderSide(color: Colors.grey[300]!),
+                    const SizedBox(height: 32),
+                    // Botón Guardar
+                    CupertinoButton(
+                      onPressed: _guardar,
+                      color: const Color(0xFF4A90D9),
+                      borderRadius: BorderRadius.circular(12),
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(CupertinoIcons.checkmark_alt,
+                              size: 18, color: Color(0xFFF2F2F7)),
+                          SizedBox(width: 8),
+                          Text(
+                            'GUARDAR',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFFF2F2F7),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    child: const Text('Cancelar'),
-                  ),
-                ],
+                    const SizedBox(height: 12),
+                    // Botón Cancelar
+                    CupertinoButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      color: CupertinoColors.systemGrey6,
+                      borderRadius: BorderRadius.circular(12),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: const Text(
+                        'Cancelar',
+                        style: TextStyle(
+                          color: CupertinoColors.systemGrey,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-          ],
+              const SizedBox(height: 24),
+            ],
+          ),
         ),
       ),
     );
@@ -270,36 +287,32 @@ class _RegistrarPersonaScreenState extends State<RegistrarPersonaScreen> {
 
   Widget _buildTextField({
     required TextEditingController controller,
-    required String label,
-    required String hint,
+    required String placeholder,
     required IconData icon,
-    TextInputType? keyboardType,
-    Widget? suffix,
   }) {
-    return TextField(
+    return CupertinoTextField(
       controller: controller,
-      keyboardType: keyboardType,
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
-        prefixIcon: Icon(icon, color: const Color(0xFF4A90D9), size: 22),
-        suffixIcon: suffix,
-        filled: true,
-        fillColor: const Color(0xFFF5F8FF),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+      placeholder: placeholder,
+      placeholderStyle: const TextStyle(
+        color: CupertinoColors.systemGrey,
+        fontSize: 14,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      decoration: BoxDecoration(
+        color: CupertinoColors.systemGrey6,
+        border: Border.all(
+          color: CupertinoColors.systemGrey4.withOpacity(0.5),
+          width: 1,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFDDE3F0), width: 1.5),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      prefix: Padding(
+        padding: const EdgeInsets.only(left: 12),
+        child: Icon(
+          icon,
+          color: const Color(0xFF4A90D9),
+          size: 18,
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF4A90D9), width: 2),
-        ),
-        labelStyle: const TextStyle(color: Colors.grey, fontSize: 14),
-        hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
       ),
     );
   }

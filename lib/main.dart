@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'screens/login_screen.dart';
 
 void main() {
@@ -10,16 +10,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Mi Aplicación',
+    return CupertinoApp(
+      title: 'Gestor de Personas',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF4A90D9),
-          brightness: Brightness.light,
-        ),
-        useMaterial3: true,
-        fontFamily: 'Roboto',
+      theme: const CupertinoThemeData(
+        brightness: Brightness.light,
+        primaryColor: Color(0xFF4A90D9),
+        scaffoldBackgroundColor: Color(0xFFF2F2F7),
       ),
       home: const LoginScreen(),
     );

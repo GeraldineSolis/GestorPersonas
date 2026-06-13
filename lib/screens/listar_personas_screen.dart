@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 class ListarPersonasScreen extends StatelessWidget {
   const ListarPersonasScreen({super.key});
@@ -70,46 +70,66 @@ class ListarPersonasScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF0F4FF),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF1A237E),
-        foregroundColor: Colors.white,
-        title: const Text(
-          'LISTAR PERSONAS',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            letterSpacing: 2,
-            fontSize: 15,
-          ),
-        ),
-        centerTitle: true,
-        elevation: 0,
-      ),
-      body: Column(
+    return CupertinoPageScaffold(
+      backgroundColor: const Color(0xFFF2F2F7),
+      child: Column(
         children: [
-          // Cabecera con conteo
+          // Cabecera con conteo y botón volver
           Container(
             color: const Color(0xFF1A237E),
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.15),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Row(
-                children: [
-                  const Icon(Icons.people_alt_rounded,
-                      color: Colors.white70, size: 20),
-                  const SizedBox(width: 10),
-                  Text(
-                    '${_personas.length} personas registradas',
-                    style: const TextStyle(
-                        color: Colors.white, fontWeight: FontWeight.w500),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            CupertinoIcons.chevron_left,
+                            color: Color(0xFFF2F2F7),
+                            size: 20,
+                          ),
+                          SizedBox(width: 4),
+                          Text(
+                            'Volver',
+                            style: TextStyle(
+                              color: Color(0xFFF2F2F7),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: CupertinoColors.white.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                ],
-              ),
+                  child: Row(
+                    children: [
+                      const Icon(CupertinoIcons.person_2,
+                          color: Color(0xFFFFFFFF), size: 20),
+                      const SizedBox(width: 10),
+                      Text(
+                        '${_personas.length} personas registradas',
+                        style: const TextStyle(
+                          color: Color(0xFFF2F2F7),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
           // Lista
@@ -126,95 +146,109 @@ class ListarPersonasScreen extends StatelessWidget {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 12),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: CupertinoColors.white,
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.06),
+                        color: CupertinoColors.black.withOpacity(0.06),
                         blurRadius: 10,
                         offset: const Offset(0, 3),
                       ),
                     ],
                   ),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 10),
-                    leading: CircleAvatar(
-                      radius: 26,
-                      backgroundColor: color.withOpacity(0.15),
-                      child: Text(
-                        initiales,
-                        style: TextStyle(
-                          color: color,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                    ),
-                    title: Text(
-                      '${persona['nombre']} ${persona['apellido']}',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF1A237E),
-                        fontSize: 15,
-                      ),
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
+                    child: Row(
                       children: [
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            Icon(Icons.email_outlined,
-                                size: 13, color: Colors.grey[500]),
-                            const SizedBox(width: 4),
-                            Expanded(
-                              child: Text(
-                                persona['email']!,
-                                style: TextStyle(
-                                    color: Colors.grey[600], fontSize: 12),
-                                overflow: TextOverflow.ellipsis,
+                        // Avatar
+                        Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            color: color.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Center(
+                            child: Text(
+                              initiales,
+                              style: TextStyle(
+                                color: color,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
                               ),
                             ),
-                          ],
+                          ),
                         ),
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            Icon(Icons.phone_outlined,
-                                size: 13, color: Colors.grey[500]),
-                            const SizedBox(width: 4),
-                            Text(
-                              persona['telefono']!,
-                              style: TextStyle(
-                                  color: Colors.grey[600], fontSize: 12),
-                            ),
-                          ],
+                        const SizedBox(width: 12),
+                        // Info
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${persona['nombre']} ${persona['apellido']}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF1A237E),
+                                  fontSize: 15,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Row(
+                                children: [
+                                  const Icon(CupertinoIcons.mail,
+                                      size: 12,
+                                      color: CupertinoColors.systemGrey),
+                                  const SizedBox(width: 4),
+                                  Expanded(
+                                    child: Text(
+                                      persona['email']!,
+                                      style: const TextStyle(
+                                        color: CupertinoColors.systemGrey,
+                                        fontSize: 12,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Row(
+                                children: [
+                                  const Icon(CupertinoIcons.phone,
+                                      size: 12,
+                                      color: CupertinoColors.systemGrey),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    persona['telefono']!,
+                                    style: const TextStyle(
+                                      color: CupertinoColors.systemGrey,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            Icon(Icons.cake_outlined,
-                                size: 13, color: Colors.grey[500]),
-                            const SizedBox(width: 4),
-                            Text(
-                              persona['fechaNac']!,
-                              style: TextStyle(
-                                  color: Colors.grey[600], fontSize: 12),
+                        const SizedBox(width: 12),
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: color.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              CupertinoIcons.forward,
+                              size: 14,
+                              color: color,
                             ),
-                          ],
+                          ),
                         ),
                       ],
-                    ),
-                    trailing: Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        color: color.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Icon(Icons.arrow_forward_ios_rounded,
-                          size: 14, color: color),
                     ),
                   ),
                 );
@@ -222,13 +256,6 @@ class ListarPersonasScreen extends StatelessWidget {
             ),
           ),
         ],
-      ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).pop(),
-        backgroundColor: const Color(0xFF4A90D9),
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.arrow_back_rounded),
-        label: const Text('Volver'),
       ),
     );
   }

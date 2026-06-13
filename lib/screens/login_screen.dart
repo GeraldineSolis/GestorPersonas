@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'menu_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -42,13 +42,7 @@ class _LoginScreenState extends State<LoginScreen>
 
   void _login() {
     Navigator.of(context).pushReplacement(
-      PageRouteBuilder(
-        pageBuilder: (_, animation, __) => const MenuScreen(),
-        transitionsBuilder: (_, animation, __, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
-        transitionDuration: const Duration(milliseconds: 400),
-      ),
+      CupertinoPageRoute(builder: (_) => const MenuScreen()),
     );
   }
 
@@ -56,8 +50,8 @@ class _LoginScreenState extends State<LoginScreen>
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 
-    return Scaffold(
-      body: Container(
+    return CupertinoPageScaffold(
+      child: Container(
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
@@ -83,18 +77,18 @@ class _LoginScreenState extends State<LoginScreen>
                         width: 90,
                         height: 90,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: const Color(0xFFF2F2F7),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.2),
+                              color: CupertinoColors.black.withOpacity(0.2),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),
                           ],
                         ),
                         child: const Icon(
-                          Icons.person_rounded,
+                          CupertinoIcons.person,
                           size: 50,
                           color: Color(0xFF1A237E),
                         ),
@@ -103,7 +97,7 @@ class _LoginScreenState extends State<LoginScreen>
                       const Text(
                         'LOGIN',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: Color(0xFFF2F2F7),
                           fontSize: 30,
                           fontWeight: FontWeight.bold,
                           letterSpacing: 6,
@@ -113,7 +107,7 @@ class _LoginScreenState extends State<LoginScreen>
                       const Text(
                         'Bienvenido de vuelta',
                         style: TextStyle(
-                          color: Colors.white70,
+                          color: Color(0xFFFFFFFF),
                           fontSize: 14,
                           letterSpacing: 1,
                         ),
@@ -126,11 +120,11 @@ class _LoginScreenState extends State<LoginScreen>
                         padding: const EdgeInsets.symmetric(
                             horizontal: 28, vertical: 36),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: const Color(0xFFF2F2F7),
                           borderRadius: BorderRadius.circular(24),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.18),
+                              color: CupertinoColors.black.withOpacity(0.18),
                               blurRadius: 30,
                               offset: const Offset(0, 12),
                             ),
@@ -144,49 +138,53 @@ class _LoginScreenState extends State<LoginScreen>
                               controller: _emailController,
                               label: 'Email',
                               hint: 'ejemplo@correo.com',
-                              icon: Icons.email_outlined,
                             ),
                             const SizedBox(height: 20),
                             // Password
-                            _buildField(
-                              controller: _passwordController,
-                              label: 'Password',
-                              hint: '••••••••',
-                              icon: Icons.lock_outline,
-                              obscure: _obscurePassword,
-                              suffix: IconButton(
-                                icon: Icon(
-                                  _obscurePassword
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  color: Colors.grey,
+                            SizedBox(
+                              height: 50,
+                              child: CupertinoTextField(
+                                controller: _passwordController,
+                                placeholder: 'Contraseña',
+                                obscureText: _obscurePassword,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 12),
+                                decoration: BoxDecoration(
+                                  color: CupertinoColors.white,
+                                  border: Border.all(
+                                    color:
+                                        const Color(0xFFDDE3F0).withOpacity(0.6),
+                                    width: 1,
+                                  ),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
-                                onPressed: () => setState(
-                                    () => _obscurePassword = !_obscurePassword),
+                                suffix: CupertinoButton(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  onPressed: () => setState(
+                                      () => _obscurePassword = !_obscurePassword),
+                                  child: Icon(
+                                    _obscurePassword
+                                        ? CupertinoIcons.eye_slash
+                                        : CupertinoIcons.eye,
+                                    color: CupertinoColors.systemGrey,
+                                  ),
+                                ),
                               ),
                             ),
                             const SizedBox(height: 30),
                             // Botón LOGIN
-                            ElevatedButton(
+                            CupertinoButton(
                               onPressed: _login,
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF4A90D9),
-                                foregroundColor: Colors.white,
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 16),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                elevation: 4,
-                                shadowColor:
-                                    const Color(0xFF4A90D9).withOpacity(0.4),
-                              ),
+                              color: const Color(0xFF4A90D9),
+                              borderRadius: BorderRadius.circular(14),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
                               child: const Text(
                                 'LOGIN',
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                   letterSpacing: 2,
+                                  color: Color(0xFFF2F2F7),
                                 ),
                               ),
                             ),
@@ -208,33 +206,33 @@ class _LoginScreenState extends State<LoginScreen>
     required TextEditingController controller,
     required String label,
     required String hint,
-    required IconData icon,
-    bool obscure = false,
-    Widget? suffix,
   }) {
-    return TextField(
-      controller: controller,
-      obscureText: obscure,
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
-        prefixIcon: Icon(icon, color: const Color(0xFF4A90D9)),
-        suffixIcon: suffix,
-        filled: true,
-        fillColor: const Color(0xFFF5F8FF),
-        border: OutlineInputBorder(
+    return SizedBox(
+      height: 50,
+      child: CupertinoTextField(
+        controller: controller,
+        placeholder: hint,
+        placeholderStyle:
+            const TextStyle(color: CupertinoColors.systemGrey, fontSize: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: CupertinoColors.white,
+          border: Border.all(
+            color: const Color(0xFFDDE3F0).withOpacity(0.6),
+            width: 1,
+          ),
           borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFDDE3F0), width: 1.5),
+        prefix: Padding(
+          padding: const EdgeInsets.only(left: 12),
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: CupertinoColors.systemGrey,
+              fontSize: 14,
+            ),
+          ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFF4A90D9), width: 2),
-        ),
-        labelStyle: const TextStyle(color: Colors.grey),
       ),
     );
   }
